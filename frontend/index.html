@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>App Laboratorio</title>
+</head>
+<body>
+    <h1>Formulario</h1>
+
+    <input type="text" id="nombre" placeholder="Nombre">
+    <input type="text" id="edad" placeholder="Edad">
+    <button onclick="enviar()">Enviar</button>
+
+    <p id="resultado"></p>
+
+    <script>
+        async function enviar() {
+            const nombre = document.getElementById("nombre").value;
+            const edad = document.getElementById("edad").value;
+
+            const response = await fetch("http://127.0.0.1:5000/saludar", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ nombre, edad })
+            });
+
+            const data = await response.json();
+
+            document.getElementById("resultado").innerText = 
+                data.mensaje || data.error;
+        }
+    </script>
+</body>
+</html>
