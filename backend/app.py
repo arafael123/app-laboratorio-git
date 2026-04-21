@@ -1,8 +1,10 @@
 from flask import Flask, request, jsonify
-
-usuarios = []
+from flask_cors import CORS
 
 app = Flask(__name__)
+CORS(app)
+
+usuarios = []
 
 @app.route('/')
 def home():
@@ -10,9 +12,13 @@ def home():
 
 @app.route('/saludar', methods=['POST'])
 def saludar():
-    data = request.json
+    data = request.get_json()
+
     nombre = data.get('nombre')
     edad = data.get('edad')
+
+    if not nombre or not edad:
+        return jsonify({"error": "Datos incompletos"}), 400
 
     if not str(edad).isdigit():
         return jsonify({"error": "Edad no válida"}), 400
@@ -24,3 +30,10 @@ def saludar():
         "mensaje": f"Hola {nombre}, tienes {edad} años",
         "usuarios": usuarios
     })
+
+@app.route('/usuarios', methods=['GET'])
+def obtener_usuarios():
+    return jsonify(usuarios)
+
+if __name__ == '__main__':
+    app.run(debug=False)
