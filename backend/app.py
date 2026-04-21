@@ -1,5 +1,7 @@
 from flask import Flask, request, jsonify
 
+usuarios = []
+
 app = Flask(__name__)
 
 @app.route('/')
@@ -15,8 +17,10 @@ def saludar():
     if not str(edad).isdigit():
         return jsonify({"error": "Edad no válida"}), 400
 
-    mensaje = f"Hola {nombre}, tienes {edad} años"
-    return jsonify({"mensaje": mensaje})
+    usuario = {"nombre": nombre, "edad": edad}
+    usuarios.append(usuario)
 
-if __name__ == '__main__':
-    app.run(debug=True)
+    return jsonify({
+        "mensaje": f"Hola {nombre}, tienes {edad} años",
+        "usuarios": usuarios
+    })
