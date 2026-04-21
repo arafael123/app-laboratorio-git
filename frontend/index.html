@@ -12,24 +12,38 @@
 
     <p id="resultado"></p>
 
+    <h2>Usuarios registrados</h2>
+    <ul id="lista"></ul>
+
     <script>
         async function enviar() {
-            const nombre = document.getElementById("nombre").value;
-            const edad = document.getElementById("edad").value;
+    const nombre = document.getElementById("nombre").value;
+    const edad = document.getElementById("edad").value;
 
-            const response = await fetch("http://127.0.0.1:5000/saludar", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({ nombre, edad })
-            });
+    const response = await fetch("http://127.0.0.1:5000/saludar", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ nombre, edad })
+    });
 
-            const data = await response.json();
+    const data = await response.json();
 
-            document.getElementById("resultado").innerText = 
-                data.mensaje || data.error;
-        }
+    document.getElementById("resultado").innerText = 
+        data.mensaje || data.error;
+
+    if (data.usuarios) {
+        const lista = document.getElementById("lista");
+        lista.innerHTML = "";
+
+        data.usuarios.forEach(u => {
+            const li = document.createElement("li");
+            li.textContent = `${u.nombre} - ${u.edad} años`;
+            lista.appendChild(li);
+        });
+    }
+}
     </script>
 </body>
 
